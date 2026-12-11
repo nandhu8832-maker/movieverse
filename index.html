@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <img src="image/logo.png" alt="MovieVerse" class="navbar-logo">
+    <nav class="navbar-links">
+        <button type="button" class="nav-link" id="navHomeBtn">Home</button>
+        <button type="button" class="nav-link" id="navWatchlistBtn">My Watch List</button>
+        <button type="button" class="nav-link" id="navFavoritesBtn">Favorites</button>
+    </nav>
+    <div class="navbar-search">
+        <input type="text" id="globalSearchInput" placeholder="Search movies...">
+        <button id="globalSearchBtn" class="navbar-search-btn" type="button">🔍 Search</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Dashboard -->
+    <section class="stats-section">
+        <div class="stat-card">
+            <h3 id="totalMovies">0</h3>
+            <p>Total Movies</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="watchedMovies">0</h3>
+            <p>Watched</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="remainingMovies">0</h3>
+            <p>Remaining</p>
+        </div>
+    </section>
+
+    <section class="progress-section">
+        <h3>Your Watching Progress</h3>
+        <div class="progress-bar">
+            <div id="progressFill"></div>
+        </div>
+        <p id="progressText">0% Completed</p>
+    </section>
+
+    <!-- Universe Selection -->
+    <section id="categorySection">
+        <h2 class="section-title">Choose Your Universe 🎬</h2>
+
+        <div class="universe-grid" >
+
+            <div class="universe-card marvel-card" onclick="selectCategory('Marvel')">
+
+   
+
+</div>
+            <div class="universe-card dc-card" onclick="selectCategory('DC')">
+           
+            </div>
+
+            <div class="universe-card Harrypotter-card" onclick="selectCategory('Harry Potter')">
+        \
+            </div>
+
+            <div class="universe-card Pirates-card" onclick="selectCategory('Pirates of the Caribbean')">
+               
+            </div>
+
+            <div class="universe-card mission-card" onclick="selectCategory('Mission Impossible')">
+            
+            </div>
+
+            <div class="universe-card fast-card" onclick="selectCategory('Fast and Furious')">
+            
+            </div>
+
+            <div class="universe-card term-card" onclick="selectCategory('Terminator')">
+            
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Movie Section -->
+    <section id="movieSection">
+
+        <button onclick="showCategories()" class="back-btn">
+            ← Back to Universes
+        </button>
+
+        <h2 id="selectedCategory" class="section-title"></h2>
+
+        <div class="movie-controls">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search movies..."
+            >
+
+            <select id="sortSelect">
+                <option value="default">Default Order</option>
+                <option value="az">Name A - Z</option>
+                <option value="za">Name Z - A</option>
+                <option value="oldest">Oldest First</option>
+                <option value="newest">Newest First</option>
+            </select>
+        </div>
+
+        <div id="movieContainer" class="movie-grid"></div>
+
+        <div class="action-buttons">
+            <button id="exportBtn" class="export-btn">
+                📥 Export Watch History
+            </button>
+
+            <button id="resetBtn" class="reset-btn">
+                ↻ Reset Progress
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 MovieVerse | Made with ❤️ for Movie Lovers</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
